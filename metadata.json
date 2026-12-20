@@ -1,0 +1,6 @@
+{
+  "name": "HOW Cafe",
+  "description": "Good Food. Good Mood. A 100% vegetarian boutique cafe in Kamla Nagar, Agra offering dine-in, drive-through, and no-contact delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

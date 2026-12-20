@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#14110F"/>
+  <rect x="28" y="28" width="456" height="456" rx="74" fill="none" stroke="#B98B3E" stroke-width="6" stroke-opacity="0.7"/>
+  <path d="M168 188c0-28 24-28 24-56M248 188c0-28 24-28 24-56M328 188c0-28 24-28 24-56" fill="none" stroke="#C4623B" stroke-width="14" stroke-linecap="round"/>
+  <path d="M142 222h196v78c0 54-44 98-98 98s-98-44-98-98v-78z" fill="#F4ECE1"/>
+  <path d="M338 242h24c28 0 50 22 50 50s-22 50-50 50h-24" fill="none" stroke="#F4ECE1" stroke-width="22" stroke-linecap="round"/>
+  <rect x="122" y="406" width="236" height="18" rx="9" fill="#B98B3E"/>
+  <text x="240" y="324" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="60" fill="#14110F" letter-spacing="4">HOW</text>
+</svg>
