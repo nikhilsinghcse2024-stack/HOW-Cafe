@@ -253,6 +253,15 @@ export const Navbar: React.FC = () => {
                 >
                   {language === 'hi' ? 'कैफे जर्नल' : 'Journal'}
                 </button>
+                <button
+                  onClick={() => {
+                    setDrawerOpen(false);
+                    navigate('/admin');
+                  }}
+                  className="w-full text-left px-3 py-2.5 rounded-xl text-base font-medium text-[#5B5046] dark:text-[#CBBBA7] hover:bg-[#E9DDCB] dark:hover:bg-[#251F1B] transition-colors cursor-pointer"
+                >
+                  Admin Console
+                </button>
                 <div className="pt-4 mt-4 border-t border-[#B98B3E]/25 space-y-2.5">
                   <button
                     onClick={toggleLanguage}

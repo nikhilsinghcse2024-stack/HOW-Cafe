@@ -58,6 +58,7 @@ export interface SavedOrder {
   instructions?: string;
   items: CartItem[];
   total: number;
+  status?: 'pending' | 'preparing' | 'ready' | 'completed' | 'cancelled';
 }
 
 export interface SavedReservation {
@@ -70,6 +71,7 @@ export interface SavedReservation {
   name: string;
   phone: string;
   notes?: string;
+  status?: 'requested' | 'confirmed' | 'seated' | 'cancelled';
 }
 
 export interface SavedEnquiry {
@@ -82,6 +84,7 @@ export interface SavedEnquiry {
   details: string;
   date?: string;
   guests?: number;
+  status?: 'open' | 'handled';
 }
 
 export interface ToastMessage {
@@ -139,15 +142,19 @@ interface AppContextValue {
   toggleFavourite: (itemId: string) => void;
 
   orders: SavedOrder[];
+  setOrders: React.Dispatch<React.SetStateAction<SavedOrder[]>>;
   addOrder: (order: Omit<SavedOrder, 'id' | 'createdAt'>) => SavedOrder;
 
   reservations: SavedReservation[];
+  setReservations: React.Dispatch<React.SetStateAction<SavedReservation[]>>;
   addReservation: (res: Omit<SavedReservation, 'id' | 'createdAt'>) => SavedReservation;
 
   enquiries: SavedEnquiry[];
+  setEnquiries: React.Dispatch<React.SetStateAction<SavedEnquiry[]>>;
   addEnquiry: (enq: Omit<SavedEnquiry, 'id' | 'createdAt'>) => SavedEnquiry;
 
   newsletterEmails: string[];
+  setNewsletterEmails: React.Dispatch<React.SetStateAction<string[]>>;
   addNewsletterEmail: (email: string) => void;
 
   loyaltyStamps: number;
@@ -423,6 +430,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       ...order,
       id: `HOW-${Date.now().toString().slice(-5)}`,
       createdAt: new Date().toISOString(),
+      status: 'pending',
     };
     setOrders((prev) => [newOrder, ...prev]);
     setLoyaltyStampsState((s) => Math.min(8, s + 1));
@@ -434,6 +442,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       ...res,
       id: `RES-${Date.now().toString().slice(-5)}`,
       createdAt: new Date().toISOString(),
+      status: 'requested',
     };
     setReservations((prev) => [newRes, ...prev]);
     return newRes;
@@ -444,6 +453,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       ...enq,
       id: `ENQ-${Date.now().toString().slice(-5)}`,
       createdAt: new Date().toISOString(),
+      status: 'open',
     };
     setEnquiries((prev) => [newEnq, ...prev]);
     return newEnq;
@@ -484,12 +494,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     favourites,
     toggleFavourite,
     orders,
+    setOrders,
     addOrder,
     reservations,
+    setReservations,
     addReservation,
     enquiries,
+    setEnquiries,
     addEnquiry,
     newsletterEmails,
+    setNewsletterEmails,
     addNewsletterEmail,
     loyaltyStamps,
     setLoyaltyStamps: setLoyaltyStampsState,

@@ -15,8 +15,7 @@ export const siteConfig = {
   avgPrepNote: 'Food is prepared fresh to order, so it can take a little longer at busy hours. Pre-order for pickup to save time.',
   seatingNote: 'Seating is limited, so reserve ahead for weekends.',
   // Convenience password for the local /admin dashboard (NOT real server-side security).
-  // Change this before sharing your site publicly.
-  adminPassword: 'CHANGE_ME',
+  adminPassword: 'Admin@09',
 
   contact: {
     phoneDisplay: '+91 97610 22187',

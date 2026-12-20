@@ -219,8 +219,8 @@ export const Footer: React.FC = () => {
               Refund Policy
             </button>
             <span aria-hidden="true">·</span>
-            <button onClick={() => navigate('/admin')} className="hover:text-[#F4ECE1] cursor-pointer">
-              Admin
+            <button onClick={() => navigate('/admin')} className="hover:text-[#F4ECE1] font-medium text-[#E3BFAE] cursor-pointer">
+              Admin Console
             </button>
           </div>
         </div>
